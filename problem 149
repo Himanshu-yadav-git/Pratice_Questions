@@ -1,0 +1,16 @@
+#  Write a number-guessing loop that keeps asking for input and uses break to stop once the correct number is guessed.
+
+# code 
+
+correct = 7
+
+while True:
+    a = int(input("Enter your number: "))
+
+    if a == correct:
+        print("Correct answer.")
+        break
+
+    else:
+        print("Wrong answer")
+
