@@ -1,0 +1,8 @@
+# 9.	Using a lambda expression, write a one-line function that checks whether a number is even or odd. Call it for 17 and for 24.
+
+# code 
+
+check = lambda n: "EVEN" if n % 2 == 0 else "ODD"
+
+print(check(17))
+print(check(24))
