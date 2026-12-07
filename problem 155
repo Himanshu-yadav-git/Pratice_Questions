@@ -1,0 +1,9 @@
+# 10.	Write a function bmi_calculator(weight, height=1.65) that returns weight / (height ** 2). Call it once using only the weight as a positional argument, and once #using both weight and height as keyword arguments.
+
+# code 
+
+def bmi_calculator(weight, height=1.65):
+    return weight/(height**2)
+
+print(bmi_calculator(50)) 
+print(bmi_calculator(50,1.80))
