@@ -1,0 +1,10 @@
+# Write a program that loops through a string and stops printing characters as soon as it hits a space.
+
+# code 
+
+str = "Hello world im tashu"
+
+for i in str:
+    if i == " ":
+        break
+    print(i)
