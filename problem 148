@@ -1,0 +1,8 @@
+# Loop through numbers 1 to 30 and skip printing any number that contains the digit 3.
+
+# code 
+
+for i in range(1,31):
+    if "3" in str(i):
+        continue
+    print(i)
