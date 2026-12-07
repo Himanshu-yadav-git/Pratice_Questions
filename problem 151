@@ -1,0 +1,9 @@
+# 4.	Write a function simple_interest(principal, rate=5, time=1) that returns principal × rate × time / 100. Call it using only the principal, then call it #overriding rate and time.
+
+# code 
+
+def simple_interest(principal, rate=5, time=1):
+    return principal*rate*(time/100)
+
+print(simple_interest(5000))
+print(simple_interest(50000,5,2))
