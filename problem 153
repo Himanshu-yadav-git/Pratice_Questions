@@ -1,0 +1,15 @@
+# 8.	Define a function count_vowels(word) that counts the vowels in a word. Store it in a variable vc and call the function through vc instead of its original name.
+
+# code 
+
+def count_vowels(word):
+    count = 0
+
+    for el in word.lower():
+        if el in "aeiou":
+            count += 1
+
+    return count
+
+vc = count_vowels
+print(vc("Himanshu"))x
