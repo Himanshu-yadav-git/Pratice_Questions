@@ -1,0 +1,10 @@
+# Write a function print_info(**kwargs) that prints each key-value pair it receives, one per line, in the form key: value.
+
+# code
+
+def print_info(**kwargs):
+    for key,value in kwargs.items():
+        print(f"{key}: {value}")
+
+
+print_info(name = "Himanshu")
