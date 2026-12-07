@@ -1,0 +1,11 @@
+# 7.	Write a recursive function sum_natural(n) that returns the sum of the first n natural numbers. Call it for n = 10.
+
+# code 
+
+def sum_natural(n):
+    if n == 0:
+        return 0
+
+    return n + sum_natural(n-1)
+
+print(sum_natural(10))
