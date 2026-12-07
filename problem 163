@@ -1,0 +1,15 @@
+# Write a recursive function flatten(lst) that takes a nested list of any depth and returns a flat list of all numbers
+
+# code 
+
+def flatten(lst):
+    result = []
+
+    for l in lst:
+        if isinstance(l,list):
+            result.extend(flatten(l))
+        else:
+            result.append(l)
+    return result
+
+print(flatten([1, [2, [3, [4]]]]))
