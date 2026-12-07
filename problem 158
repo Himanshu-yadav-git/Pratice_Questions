@@ -1,0 +1,16 @@
+# The function below is supposed to add a score to a player's list of scores, but it misbehaves on repeated calls. Explain why, and rewrite it correctly:
+# def add_score(score, history=[]):
+    # history.append(score)
+   #  return history
+
+# code 
+
+def add_score(score, history= "none"):
+    if history == "none":
+        history = []
+    history.append(score)
+
+    return history
+
+print(add_score(50))
+print(add_score(30))
