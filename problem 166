@@ -1,0 +1,26 @@
+# You have two sets: students who passed Maths and students who passed Science. Find:
+
+# • Students who passed both subjects
+
+# • Students who passed at least one subject
+
+# • Students who passed Maths but NOT Science
+
+# • Students who passed exactly one subject (not both)
+
+# code 
+
+maths   = {'Alice', 'Bob', 'Carol', 'Dave', 'Eve'}
+science = {'Bob', 'Carol', 'Frank', 'Eve', 'Grace'}
+
+both = maths & science
+print(both)
+
+at_leastone = maths | science
+print(at_leastone)
+
+maths_only = maths - science
+print(maths_only)
+
+exactly_one = maths^ science
+print(exactly_one)
