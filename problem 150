@@ -1,0 +1,11 @@
+# 3.	Write a function book_ticket(name, destination, seat="Window"). Call it once using keyword arguments with a custom seat, and once without specifying seat to #test the default value.
+
+# code 
+
+def book_ticket(name, destination, seat="Window"):
+    print(f"Booking ur seat for name {name} to your destination {destination} for seat {seat}")
+
+
+
+book_ticket("Tashu","Delhi")
+book_ticket("Tashu","Mumbai","Middle")
