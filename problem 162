@@ -1,0 +1,16 @@
+ # Write a recursive function is_palindrome(s) that returns True if string s reads the same forwards and backwards, and False otherwise.
+
+ # code 
+
+ def is_palindrome(s):
+
+    if len(s) <= 1:
+        return True
+
+    if s[0] != s[-1]:
+        return False
+
+    return is_palindrome(s[1:-1])
+
+print(is_palindrome("nitin"))
+print(is_palindrome("noin"))
