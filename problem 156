@@ -1,0 +1,14 @@
+# Write a function add_all(*args) that returns the sum of any number of numbers passed to it. Test it with 2 numbers and then with 5 numbers.
+
+# code 
+
+def add_all(*args):
+    sum = 0
+
+    for el in args:
+        sum += el
+
+    return sum
+
+print(add_all(1,2))
+print(add_all(1,2,3,4,5))
