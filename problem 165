@@ -1,0 +1,24 @@
+ # Given  a = [1,2,3,4,5]  and  b = [3,4,5,6,7],  find using list comprehension:
+# 1.	Intersection (common elements)
+# 2.	Union (all unique elements)
+# 3.	Elements in a but not in b
+
+
+# code 
+
+a = [1, 2, 3, 4, 5]
+b = [3, 4, 5, 6, 7]
+
+# 1. Intersection (common elements)
+intersection = [x for x in a if x in b]
+
+# 2. Union (all unique elements)
+union = [x for x in a + b if x not in []]
+union = list(dict.fromkeys(a + b))
+
+# 3. Elements in a but not in b
+difference = [x for x in a if x not in b]
+
+print("Intersection:", intersection)
+print("Union:", union)
+print("Difference:", difference)
