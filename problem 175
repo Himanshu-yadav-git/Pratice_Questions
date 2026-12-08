@@ -1,0 +1,31 @@
+# Create a nested dictionary to represent a 3-subject mark sheet for 5 students. Calculate and display each student's total and percentage. Find the class topper.
+
+# code 
+
+students = {
+    "Himanshu": {"Maths": 85, "Python": 90, "English": 80},
+    "Rahul": {"Maths": 78, "Python": 88, "English": 75},
+    "Aman": {"Maths": 92, "Python": 95, "English": 89},
+    "Raman": {"Maths": 80, "Python": 85, "English": 90},
+    "Cathy": {"Maths": 88, "Python": 82, "English": 86}
+}
+
+topper = ""
+highest = 0
+
+for name, marks in students.items():
+
+    total = sum(marks.values())
+    percentage = total / 3
+
+    print("Student:", name)
+    print("Total:", total)
+    print("Percentage:", percentage, "%")
+
+
+    if total > highest:
+        highest = total
+        topper = name
+
+print("Class Topper:", topper)
+print("Highest Marks:", highest)
