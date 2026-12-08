@@ -1,0 +1,23 @@
+ # Given a list of words, use slicing and traversal to: find the longest word, the shortest word, and all words that start and end with the same letter.
+
+ # code 
+
+ words = ["apple", "level", "banana", "madam", "cat", "elephant"]
+
+longest = words[0]
+shorted = words[0]
+same = []
+
+for word in words:
+    if len(word) > len(longest):
+        longest = word
+
+    if len(word) < len(shorted):
+        shorted = word
+
+    if word[0] == word[-1]:
+        same.append(word)
+
+print(same)
+print(longest)
+print(shorted)
