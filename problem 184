@@ -1,0 +1,17 @@
+# 3.	Write a program to count how many even and odd numbers are present in a list.
+
+# code 
+
+nums = [12, 45, 2, 67, 89, 3, 21, 10]
+
+even = 0
+odd = 0
+
+for num in nums:
+    if num % 2 == 0:
+        even += 1
+    if num % 2 != 0:
+        odd += 1
+
+print(even)
+print(odd)
