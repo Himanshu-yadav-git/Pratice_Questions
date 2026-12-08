@@ -1,0 +1,11 @@
+# Traverse a list using a while loop and print elements in reverse order without using slicing or the reversed() function.
+
+# code 
+
+list = [10,20,30,40,50,60,70,80,90,100]
+
+i = len(list) -1 
+
+while i >= 0:
+    print(list[i])
+    i -= 1
