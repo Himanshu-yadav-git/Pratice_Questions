@@ -1,0 +1,22 @@
+# Given a string, use traversal to compress it — replace consecutive repeated characters with the character followed by its count. E.g., 'aaabbc' becomes 'a3b2c1'
+
+# code 
+
+text = "aaaaaabbbbbbbbccccccccdddddddd"
+
+a = len(text)
+st = []
+count = 1
+
+for i in range(a-1):
+
+    if text[i] == text[i+1]:
+        count += 1
+
+    else:
+        st.append([text[i], count])
+        count = 1
+
+st.append([text[-1], count])
+
+print(st)
