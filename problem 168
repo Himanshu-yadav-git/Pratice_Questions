@@ -1,0 +1,16 @@
+# Write a program that takes a string as input and counts the frequency of each character using a dictionary. Ignore spaces
+
+# code 
+
+def freq(s):
+    counter = {}
+
+    for char in s:
+        if char != " ":
+            counter[char] = counter.get(char, 0) + 1
+
+    return counter
+
+
+a = freq("Hello world im a python developer")
+print(a)
