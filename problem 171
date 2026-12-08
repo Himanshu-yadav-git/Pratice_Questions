@@ -1,0 +1,24 @@
+# Write a program to find all keys in a dictionary whose value is greater than a given number N. Print those keys in sorted order.
+
+# code 
+
+def val(n):
+    ls = {
+        "rohan" : 70,
+        "rohit" : 80,
+        "naman" : 40,
+        "kunal" : 50,
+        "nitin" : 90,
+    }
+    data_set = []
+
+    for key ,value in ls.items():
+        if value > n:
+            data_set.append(key)
+
+    data_set.sort()
+    return data_set 
+
+
+print(val(60))
+
