@@ -1,0 +1,9 @@
+# Write a program using enumerate() to find and print the positions of all vowels in a given string.
+
+# code 
+
+str = "Hello world im himanshu and im  a python developer"
+
+for index,char in enumerate(str):
+    if char in "AEIOUaeiou":
+        print(f"{index}: {char}")
