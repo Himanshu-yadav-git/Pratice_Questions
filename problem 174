@@ -1,0 +1,13 @@
+# Implement a simple contact book using a dictionary where each contact (name) can have multiple phone numbers stored as a list.
+
+# code 
+
+contacts = {
+    "Himanshu": ["9876543210", "9876501234"],
+    "Tashu": ["9876512345"],
+    "Raman": ["9876523456", "9876534567"]
+}
+
+# Display all contacts
+for name, numbers in contacts.items():
+    print(name, ":", numbers)
