@@ -1,0 +1,19 @@
+# Create a dictionary to store items and their prices. Ask the user to enter an item name and display its price. If not found, show 'Item not available'
+
+# code 
+
+def shop(name):
+    item_list = {
+    "Rice" : 50,
+    "Wheat" : 100,
+    "Chips" : 20,
+    }
+
+    if name not in item_list:
+        print(f"Item{name} not found in the list.")
+
+    else:
+        print(f"The price of the item {name} is {item_list.get(name)}")
+
+shop("Rice")
+
