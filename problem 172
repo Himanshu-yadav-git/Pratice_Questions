@@ -1,0 +1,15 @@
+#  Create a dictionary from two lists — one of keys and one of values Then invert it (swap keys and values).
+
+# code 
+
+
+ls1 = ["Himanshu","Tashu","Raman","Cathy"]
+ls2 = [98,95,60,93]
+ls_dict = {}
+for i in range(len(ls1)):
+    ls_dict[ls1[i]] = ls2[i]
+
+print(ls_dict)
+
+swapped = {v: k for k,v in ls_dict.items()}
+print(swapped)
