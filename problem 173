@@ -1,0 +1,22 @@
+# Write a program that reads a paragraph (multi-word string) and counts the frequency of each word. Display the top 3 most frequent words.
+
+# code 
+
+paragraph = "hello hello hello im im im im im mi himanshu is is si on on one"
+
+words = paragraph.lower().split()
+
+frequency = {}
+
+for word in words:
+    frequency[word] = frequency.get(word, 0) + 1
+
+items = list(frequency.items())
+
+for i in range(len(items)):
+    for j in range(len(items)-1-i):
+
+        if items[j][1] < items [j+1][1]:
+            items[j],items[j+1] = items[j+1], items[j]
+
+print("The most 3 common", items[:3])
