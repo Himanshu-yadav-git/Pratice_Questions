@@ -1,0 +1,13 @@
+# Write a program to rotate a list left by k positions using slicing. For example, rotating [1,2,3,4,5] left by 2 gives [3,4,5,1,2].
+
+# code 
+
+rotate = [1,2,3,4,5]
+k = 2
+
+first_half = rotate[:k]
+second_half = rotate[k:]
+
+new_rotate = second_half + first_half
+
+print(new_rotate)
