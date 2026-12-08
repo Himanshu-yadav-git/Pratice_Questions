@@ -1,0 +1,28 @@
+# Given a sentence (string), traverse it to count uppercase letters, lowercase letters, digits, and spaces separately.
+
+# code 
+
+def counting(s):
+    space = 0
+    lower = 0
+    upper = 0
+    digit = 0
+
+
+    for i in s:
+        if i == " ":
+            space += 1
+        if i.isdigit():
+            digit += 1
+        if i.islower():
+            lower += 1
+        if i.isupper():
+            upper += 1
+
+    print("Uppercase:", upper)
+    print("Lowercase:", lower)
+    print("Digits: ", digit)
+    print("Spaces: ", space)
+
+
+counting("Hello im a good day now 12312")
