@@ -1,0 +1,16 @@
+# Create a dictionary to store 5 students' names and their CGPA. Print the name of the student with the highest CGPA.
+
+# code 
+
+students = {
+    "Aman": 8.5,
+    "Riya": 9.2,
+    "Karan": 7.8,
+    "Priya": 9.5,
+    "Rahul": 8.9
+}
+
+highest_student = max(students, key=students.get)
+
+print("Student with highest CGPA:", highest_student)
+print("Highest CGPA:", students[highest_student])
