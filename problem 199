@@ -1,0 +1,25 @@
+# 2.	Write a function that returns the names of students who improved compared to a previous exam (given two lists of records).
+
+# code
+
+previous = [
+    {"name": "Himanshu", "marks": 75},
+    {"name": "Rahul", "marks": 80},
+    {"name": "Aman", "marks": 60},
+    {"name": "Raman", "marks": 85}
+]
+
+current = [
+    {"name": "Himanshu", "marks": 90},
+    {"name": "Rahul", "marks": 70},
+    {"name": "Aman", "marks": 75},
+    {"name": "Raman", "marks": 85}
+]
+
+result = []
+
+for i in range(len(previous)):
+    if current[i]["marks"] > previous[i]["marks"]:
+        result.append(current[i]["name"])
+
+print(result)
