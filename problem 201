@@ -1,0 +1,20 @@
+# 4.	Write a program to compute the readability of a paragraph as the average number of words per sentence.
+
+# code 
+
+text = "Python is easy to learn. Python is powerful. I love programming."
+
+sentences = text.split(".")
+total_words = 0
+total_sentences = 0
+
+for el in sentences:
+    words = el.split()
+
+    if len(words) > 0:
+        total_words += len(words)
+        total_sentences += 1
+
+average = total_words / total_sentences
+
+print(average)
