@@ -1,0 +1,19 @@
+# 10.	Write a program that takes two strings and checks whether they are anagrams of each other.
+
+# code 
+
+text = "listen" 
+text1 = "silent"
+freq = {}
+freq1 = {}
+
+for el in text:
+    freq[el] = freq.get(el,0)+1
+
+for el in text1:
+  freq1[el] = freq1.get(el,0)+1
+
+if freq == freq1:
+  print("Anagrams")
+else:
+  print("Not anagrams")
