@@ -1,0 +1,14 @@
+# Write a program to remove all the spaces from a given string.
+
+# code 
+
+text = "Python is very easy to learn"
+n = len(text)
+result = ""
+
+for i in range(n):
+    if text[i] != " ":
+        result += text[i]
+
+
+print(result)
