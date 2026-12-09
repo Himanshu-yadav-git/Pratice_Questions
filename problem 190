@@ -1,0 +1,18 @@
+# 12.	Write a Python program to perform a linear search for a name in a list of student names.
+
+# code 
+
+students = ["Himanshu", "Rahul", "Aman", "Raman", "Tashu"]
+
+name = input("Enter your name: ")
+n = len(students)
+found = False
+
+for i in range(n):
+    if students[i] == name:
+        found = True
+        print("Name Found")
+        break
+
+if not found:
+    print("Name Not Found")
