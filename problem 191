@@ -1,0 +1,31 @@
+# 13.	Modify binary search to return all the steps (mid values) it checks before finding the key.
+
+# code
+
+def binary_search(arr,key):
+    low = 0
+    high = len(arr)-1
+    result = []
+
+    while low <= high:
+        mid = (low+high)//2
+        result.append(arr[mid])
+
+        if arr[mid] == key:
+            return result
+
+        if arr[mid] > key:
+            high = mid -1
+
+        else:
+            low = mid + 1
+
+    return result
+            
+nums = [2, 4, 6, 8, 10, 12, 14]
+
+key = 10
+
+result = binary_search(nums, key)
+
+print("Steps:", result)
