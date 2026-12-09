@@ -1,0 +1,16 @@
+ #3.	Count the frequency of each word in a paragraph and print the top 3 most common words.
+
+ # code 
+
+ 
+paragraph = "python is easy and python is powerful. python is popular"
+
+freq = {}
+
+for el in paragraph:
+    freq[el] = freq.get(el,0)+1
+
+sorted = sorted(freq.items(),key=lambda x: x[1], reverse=True)[:3]
+
+for word, count in sorted:
+    print(f"{word} : {count}")
