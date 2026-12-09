@@ -1,0 +1,23 @@
+# 3.	Write a program that reads a paragraph and prints the 5 most frequently used words, excluding common stop words like 'is', 'a', 'the'.
+
+# code 
+
+paragraph = "Python is a programming language python is easy and Python is powerful. Programming is interesting"
+
+stop_words = ["is", "a", "the", "and", "in", "of", "to", "are", "was"]
+
+words = paragraph.lower().split(" ")
+
+count = {}
+
+for word in words:
+    if word not in stop_words:
+        if word not in count:
+            count[word] = 1
+        else:
+            count[word] += 1
+
+sorted_words = sorted(count.items(), key = lambda x:x[1],reverse=True)
+
+for sub,count in sorted_words[:5]:
+    print(f"{sub} : {count}")
