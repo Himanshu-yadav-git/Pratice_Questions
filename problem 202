@@ -1,0 +1,18 @@
+# **Q16.** Write a program that reads an integer and prints whether it is positive, negative or zero. If it is positive, use a nested condition to also print whether # it is even or odd. [CO1 · L3]
+
+# code 
+
+def fxn():
+    n = int(input("Enter your number: "))
+
+    if n < 0:
+        print(f"{n} is negative number")
+    elif n == 0:
+        print(f"{n} is zero")
+    elif n > 0:      
+        if n % 2 == 0:
+            print(f"{n} is a positive even number")
+        else:
+            print(f"{n} is a positive odd number")
+
+fxn()
