@@ -1,0 +1,18 @@
+# Q24. An electricity board charges ₹5 per unit for the first 100 units, ₹7 per unit for the next 100 units and ₹10 per unit above 200 units, plus a fixed charge of # ₹50. Write the algorithm, draw the flowchart and write the Python program to calculate the bill. Dry run your program for 250 units. [CO1 · L6]
+
+# code 
+
+unit = 250
+
+bill = 0
+
+if unit <= 100:
+    bill = unit*5
+elif unit <= 200:
+    bill = (100*5) + (unit-100)*7
+elif unit > 200:
+    bill = (100*5) + (100*7) + (unit -200)*10
+
+bill += 50
+
+print(bill)
