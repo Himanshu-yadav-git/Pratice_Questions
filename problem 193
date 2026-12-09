@@ -1,0 +1,13 @@
+# 2.	Given a list of exam scores, find the score that occurs most frequently (the mode).
+
+# code
+
+scores = [80, 90, 70, 80, 60, 90, 80, 75]
+
+freq = {}
+
+for score in scores:
+    freq[score] = freq.get(score,0)+1
+
+most = max(freq,key= freq.get)
+print(most)
