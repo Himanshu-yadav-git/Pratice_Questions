@@ -1,0 +1,12 @@
+# Given a string, use a list comprehension to create a list of only the vowels present in it
+
+# code 
+
+text = "Python programming is interesting"
+result = []
+
+for el in text.lower():
+    if el in "aeiou":
+        result.append(el)
+
+print(result)
