@@ -1,0 +1,22 @@
+# 8.	Write a program to convert the first letter of every word in a sentence to uppercase (without using title()).
+
+# code 
+
+texts = "python is very easy to learn"
+n = len(texts)
+i = 0
+result = ""
+
+while i < n:
+    if i == 0:
+        result += texts[i].upper()
+
+    elif texts[i-1] == " ":
+        result += texts[i].upper()
+
+    else:
+        result += texts[i]
+
+    i += 1
+
+print(result)
