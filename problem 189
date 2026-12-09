@@ -1,0 +1,11 @@
+# 11.	Write a program to print a triangle pattern of a string, e.g., for 'ABCD': A / AB / ABC / ABCD.
+
+# code 
+
+text = "ABCD"
+n = len(text)
+
+for i in range(n+1):
+  for j in range(i):
+    print(text[j],end="")
+  print()
