@@ -1,0 +1,15 @@
+# 8.	Write a program that finds all palindromic words in a sentence.
+
+# code 
+
+sentence = "madam is a good racecar driver and level"
+
+word = sentence.split(" ")
+result = []
+
+for w in word:
+    if w == w[::-1]:
+        result.append(w)
+
+
+print(result)
