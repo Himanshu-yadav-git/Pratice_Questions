@@ -1,0 +1,23 @@
+# 1.	Extend the student record system to compute the topper in each individual subject (not just overall average).
+
+# code 
+
+students = {
+    "Himanshu": {"Python": 90, "Java": 85, "Maths": 78},
+    "Rahul": {"Python": 85, "Java": 95, "Maths": 88},
+    "Aman": {"Python": 95, "Java": 80, "Maths": 92},
+    "Raman": {"Python": 75, "Java": 90, "Maths": 85}
+}
+
+topper = {}
+
+for student, subjects in students.items():
+    for subject,marks in subjects.items():
+        if subject not in topper:
+            topper[subject] = (student,marks)
+
+        elif marks > topper[subject][1]:
+            topper[subject] = (student,marks)
+
+for subject,(student,marks) in topper.items():
+    print(f"{subject}: {student}-{marks}")
