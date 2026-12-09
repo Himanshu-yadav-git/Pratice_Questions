@@ -1,0 +1,15 @@
+# 9.	Write a program to find the frequency of each character in a string using a dictionary.
+
+# code 
+
+text = "hello"
+
+freq = {}
+
+for el in text:
+  if el in freq:
+    freq[el] = freq.get(el)+1
+  else:
+    freq[el] = 1
+
+print(freq)
