@@ -1,0 +1,16 @@
+# Q19. Explain the try, except, else and finally blocks with a program that divides two numbers entered by the user and handles both ValueError and #ZeroDivisionError. [CO3 · L3]
+
+# code 
+
+try:
+    a = input("Enter your number: ")
+    b = input("Enter your number: ")
+
+    division = int(a) / int(b)
+    print(division)
+
+except (ValueError, ZeroDivisionError) as e:
+    print(e)
+
+finally:
+    print("Program completed")
