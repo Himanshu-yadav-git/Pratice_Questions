@@ -1,0 +1,43 @@
+# Q22. Write a text-analysis program that reads a paragraph and, using functions, finds (i) the total number of words, (ii) the number of unique words, (iii) the #five most frequent words, ignoring case and punctuation, (iv) the longest word, and (v) all palindrome words. [CO2 · L3]
+
+# code 
+
+import string
+
+def get_word(text):
+    for symbol in string.punctuation:
+        text = text.replace(symbol,"")
+
+    return text
+
+def total_words(text):
+    words = text.split()
+    count = 0
+
+    for word in words:
+        count += 1
+
+    return count
+
+def unique_words(text):
+    seen = []
+    words = text.lower().split()
+    new_words = 0
+
+    for word in words:
+        if word not in seen:
+            seen.append(word)
+            new_words += 1
+
+    return new_words 
+
+def five_mostcommon(text):
+    words = text.lower().split()
+    freq = {}
+
+    for word in words:
+        freq[word] = freq.get(word,0)+1
+
+    sorted_freq = sorted(freq.items(),key=lambda x:x[1],reverse=True)
+
+    print(sorted_freq[:6])
