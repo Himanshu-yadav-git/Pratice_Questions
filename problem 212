@@ -1,0 +1,28 @@
+# Q15. Explain polymorphism using classes Circle, Rectangle and Triangle that each define an area() method. Call area() for all shapes in a single loop. [CO3 · L2]
+
+# code 
+
+class Circle:
+    def area(self):
+        r = 10
+
+        return 3.14*10*10
+
+class Rectangle:
+    def area(self):
+        l = 10
+        b = 5
+
+        return l*b
+
+class Triangle:
+    def area(self):
+        b = 10
+        h = 5 
+        return 1/2 * b * h
+
+lst = [Circle(), Rectangle(), Triangle()]
+
+for el in lst:
+    ar = el.area()
+    print(ar)
