@@ -1,0 +1,25 @@
+# Q13. Write a class BankAccount with a private balance and methods to deposit, withdraw (without allowing the balance to go below zero) and show the balance. #Explain how the class demonstrates encapsulation. [CO3 · L3]
+
+# code 
+
+class BankAccount:
+    def __init__(self,balance):
+        self.__balance = balance
+
+
+    def deposit(self,amount):
+        self.__balance += amount
+
+    def withdraw(self,amount):
+        if amount > self.__balance:
+            print("Insufficent balance.")
+        else:
+            self.__balance -= amount
+
+    def display_balance(self):
+        return self.__balance
+
+b = BankAccount(5000)
+b.deposit(500)
+b.withdraw(4000)
+print(b.display_balance())
