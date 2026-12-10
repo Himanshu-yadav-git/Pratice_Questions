@@ -1,0 +1,32 @@
+# Q14. Explain single and multilevel inheritance with a program in which Student inherits from Person and GraduateStudent inherits from Student. Use super() in the #constructors. [CO3 · L2]
+
+# code 
+
+class Person:
+    def __init__(self,name):
+        self.name = name
+
+    def display_name(self):
+        return self.name
+
+class Students(Person):
+    def __init__(self,name,roll_number):
+        super().__init__(name)
+        self.roll_number = roll_number
+
+    def display_roll(self):
+        return self.roll_number
+
+class GraduateStudent(Students):
+    def __init__(self,name,roll_number,id):
+        super().__init__(name,roll_number)
+        self.id = id
+
+    def display_id(self):
+        return self.id
+
+g = GraduateStudent("Tashu",68,2601010068)
+
+print(g.display_name())
+print(g.display_id())
+print(g.display_roll())
