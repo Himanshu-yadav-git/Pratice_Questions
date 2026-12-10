@@ -1,0 +1,15 @@
+# Q18. Write a generator function that yields Fibonacci numbers up to n. Explain why a generator uses less memory than building a full list. [CO3 · L3]
+
+# code
+
+def fibo(n):
+    a = 0
+    b = 1
+
+    for i in range(n):
+        yield a
+        a,b = b,a+b
+
+
+for num in fibo(10):
+    print(num, end=" ")
