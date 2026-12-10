@@ -1,0 +1,158 @@
+# Q21. Write a modular, menu-driven student record program. Store each student's name, roll number and marks in three subjects as a dictionary in a list. Write #separate functions to add a student, calculate total, percentage and grade, display all records in a formatted table, find the topper, find the class average, and #list students scoring below 40%. [CO2 · L6]
+
+# code
+
+class StudentProgram():
+    students = []
+
+    @staticmethod
+    def add_Student():
+        name = input("Enter your name: ")
+        roll_number = input("Enter your roll number: ")
+        mark1 = int(input("Enter your marks in 1st subject: "))
+        mark2 = int(input("Enter your marks in 2nd subject: "))
+        mark3 = int(input("Enter your marks in 3rd subject: "))
+
+        student = {
+            "name" : name,
+            "roll_number" : roll_number,
+            "marks" : [mark1,mark2,mark3]
+        }
+
+        StudentProgram.students.append(student)
+
+    @staticmethod
+    def calculate_total():
+        totals = []
+
+        for el in StudentProgram.students:
+            total = 0
+
+            for marks in el["marks"]:
+             total += marks
+
+            totals.append([el["name"],total])
+
+        return totals
+    
+    @staticmethod
+    def percentage():
+        percentage = []
+        for el in StudentProgram.calculate_total():
+          percent = (el[1]/300)*100
+          percentage.append([el[0],percent])
+
+        return percentage
+
+    @staticmethod
+    def grades():
+        for percent in StudentProgram.percentage():
+            if percent[1] >= 90:
+                print(f"{percent[0]} grade is A with the percentage {percent[1]}")
+            elif 80 <= percent[1] < 90:
+                print(f"{percent[0]} grade is B with the percentage {percent[1]}")
+            elif 70 <= percent[1] < 80:
+                print(f"{percent[0]} grade is C with the percentage {percent[1]}")
+            else:
+                print(f"{percent[0]} grade is Fail with the percentage {percent[1]}")
+
+
+    @staticmethod
+    def display():
+        for student in StudentProgram.students:
+            for key,value in student.items():
+                print(f"{key} : {value}")
+
+    @staticmethod
+    def topper():
+        marks = ["", 0]
+
+        for total in StudentProgram.calculate_total():
+
+            if total[1] > marks[1]:
+                marks = total
+
+        return marks
+
+    @staticmethod
+    def class_average():
+        class_total = 0
+        for total in StudentProgram.calculate_total():
+            class_total += total[1]
+
+        average = (class_total / len(StudentProgram.students))
+
+        return average
+
+    @staticmethod
+    def below_forty():
+        below = []
+
+        for student in StudentProgram.percentage():
+            if student[1] < 40:
+                below.append(student)
+
+        return below
+
+    @staticmethod
+    def menu():
+        while True:
+            print("\n===== STUDENT RECORD SYSTEM =====")
+            print("1. Add Student")
+            print("2. Calculate Total")
+            print("3. Calculate Percentage")
+            print("4. Display Grades")
+            print("5. Display Students")
+            print("6. Find Topper")
+            print("7. Class Average")
+            print("8. Students Below 40%")
+            print("9. Exit")
+
+            choice = input("Enter your choice: ")
+
+            if choice == "1":
+                StudentProgram.add_Student()
+
+            elif choice == "2":
+                print(StudentProgram.calculate_total())
+
+            elif choice == "3":
+                print(StudentProgram.percentage())
+
+            elif choice == "4":
+                StudentProgram.grades()
+
+            elif choice == "5":
+                StudentProgram.display()
+
+            elif choice == "6":
+                topper = StudentProgram.topper()
+                if topper[0] == "":
+                    print("No student records found!")
+                else:
+                    print("Topper:", topper[0])
+                    print("Total Marks:", topper[1])
+
+            elif choice == "7":
+                if len(StudentProgram.students) == 0:
+                    print("No student records found!")
+                else:
+                    print("Class Average:", StudentProgram.class_average())
+
+            elif choice == "8":
+                below = StudentProgram.below_forty()
+
+                if len(below) == 0:
+                    print("No students scored below 40%.")
+                else:
+                    for student in below:
+                        print(f"{student[0]}: {student[1]:.2f}%")
+
+            elif choice == "9":
+                print("Exiting program...")
+                break
+
+            else:
+                print("Invalid choice! Please try again.")
+
+StudentProgram.menu()
