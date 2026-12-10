@@ -1,0 +1,17 @@
+# Q16. Write a program that reads students.csv (columns: name, marks) using the csv module and writes the students with marks of 60 or more to a new file #passed.csv. [CO3 · L3]
+
+# code
+
+import csv 
+
+with open("students.csv", "r") as file:
+    data = csv.DictReader(file)
+
+    with open("passes.csv", "w") as new_file:
+        writer = csv.DictWriter(new_file, fieldnames=["name", "marks"])
+
+        writer.writeheader()
+
+        for row in data:
+            if int(row["marks"]) > 60:
+                writer.writerow(row)
