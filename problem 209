@@ -1,0 +1,44 @@
+# Q24. Monthly sales are stored as a list of tuples (month, product, amount). Write modular functions that use dictionaries and comprehensions to find (i) total #sales per product, (ii) total sales per month, (iii) the best month, and (iv) products whose sales exceed the average. Display the results as a neatly formatted #table. [CO2 · L3]
+
+# code
+
+sales = [
+    ("January", "Laptop", 50000),
+    ("January", "Mobile", 20000),
+    ("February", "Laptop", 60000),
+    ("February", "Mobile", 30000),
+    ("March", "Laptop", 40000),
+    ("March", "Mobile", 50000)
+]
+
+dict = {}
+
+for month,product,amount in sales:
+    dict[product] = dict.get(product,0)+amount
+
+
+dict1 = {}
+
+for month,product,amount in sales:
+    dict1[month] = dict1.get(month,0)+amount
+
+print(dict1)
+
+sorted_dict1 = sorted(dict1.items(),key=lambda x:x[1],reverse=True)
+print(sorted_dict1[:1])
+
+total = 0
+for item in dict.values():
+    total += item
+
+average = total / len(dict)
+
+above_average = []
+
+for product, amount in dict.items():
+
+    if amount > average:
+        above_average.append((product, amount))
+
+print("Average:", average)
+print("Above average:", above_average)
