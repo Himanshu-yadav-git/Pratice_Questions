@@ -1,0 +1,28 @@
+# Q20. Create a custom exception InsufficientStockError. Write a function sell(item, qty) that raises it when the requested quantity is more than the available #stock, and show how the caller handles it. [CO3 · L3]
+
+# code 
+
+class InsufficientStockError(Exception):
+    pass
+
+stock = {
+    "mobile": 10,
+    "laptop": 5,
+    "mouse": 20
+}
+
+def sell(item, qty):
+    if qty > stock[item]:
+        raise InsufficientStockError("Not enough stock")
+
+    else:
+        stock[item] = stock[item] - qty
+        return "Sale successful"
+
+
+try:
+    a = sell("mobile", 15)
+    print(a)
+
+except InsufficientStockError as e:
+    print("Error:", e)
