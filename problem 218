@@ -1,4 +1,4 @@
- # Q22. Develop an Inventory Management application with a Product class. It should allow adding stock, selling items, and showing a low-stock report (quantity below 5). Store the data in a CSV file and use a custom exception for insufficient stock. [CO3 · L6]
+# Q22. Develop an Inventory Management application with a Product class. It should allow adding stock, selling items, and showing a low-stock report (quantity below 5). Store the data in a CSV file and use a custom exception for insufficient stock. [CO3 · L6]
 
 # code 
 
