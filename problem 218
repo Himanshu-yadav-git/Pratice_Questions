@@ -1,0 +1,169 @@
+ # Q22. Develop an Inventory Management application with a Product class. It should allow adding stock, selling items, and showing a low-stock report (quantity below 5). Store the data in a CSV file and use a custom exception for insufficient stock. [CO3 · L6]
+
+# code 
+
+import csv
+
+class InsufficientStockError(Exception):
+    pass
+
+
+class Product:
+    def __init__(self, product_id, name, price, quantity):
+        self.product_id = product_id
+        self.name = name
+        self.price = price
+        self.quantity = quantity
+
+    def display(self):
+        print("Product Id:", self.product_id)
+        print("Name:", self.name)
+        print("Price:", self.price)
+        print("Quantity:", self.quantity)
+
+
+class Inventory:
+    def __init__(self):
+        self.products = []
+        self.load_data()
+
+    def load_data(self):
+        try:
+            with open("inventory.csv", "r") as file:
+                data = csv.DictReader(file)
+
+                for row in data:
+                    product = Product(
+                        row["product_id"],
+                        row["name"],
+                        float(row["price"]),
+                        int(row["quantity"])
+                    )
+
+                    self.products.append(product)
+
+        except FileNotFoundError:
+            print("Inventory file not found.")
+
+    def save_data(self):
+        with open("inventory.csv", "w", newline="") as file:
+            field = ["product_id", "name", "price", "quantity"]
+            writer = csv.DictWriter(file, fieldnames=field)
+
+            writer.writeheader()
+
+            for pro in self.products:
+                writer.writerow({
+                    "product_id": pro.product_id,
+                    "name": pro.name,
+                    "price": pro.price,
+                    "quantity": pro.quantity
+                })
+
+    def add_product(self):
+        try:
+            pid = input("Enter your product id: ")
+            name = input("Enter your name: ")
+
+            q = int(input("Enter the quantity: "))
+            if q < 0:
+                raise ValueError("Invalid amount")
+
+            p = float(input("Enter the price of the product: "))
+            if p < 0:
+                raise ValueError("Invalid price")
+
+            product = Product(pid, name, p, q)
+
+            self.products.append(product)
+            self.save_data()
+
+            print("Product added successfully!")
+
+        except ValueError as e:
+            print("Exception:", e)
+
+    def add_stock(self):
+        try:
+            pid = input("Enter your product id")
+
+            for pro in self.products:
+                if pro.product_id == pid:
+                    q = int(input("Enter the quantity: "))
+                    if q < 0:
+                        raise ValueError ("Invalid quantity")
+                    pro.quantity += q
+                    self.save_data()
+                    return
+                
+        except Exception as e:
+            print("Exception: ",e)
+
+    def sell_product(self):
+        try:
+            pid = input("Enter your product id: ")
+
+            for item in self.products:
+                if item.product_id == pid:
+                    sell = int(input("Enter the amount you want to sell: "))
+                    if item.quantity < sell:
+                        raise InsufficientStockError ("Insufficent stock")
+                    item.quantity -= sell
+                    self.save_data()
+
+        except Exception as e:
+            print("Exception: ",e)
+
+    def low_stock_product(self):
+        low_stock = []
+
+        for item in self.products:
+            if item.quantity < 5:
+                low_stock.append(item)
+
+        if low_stock == []:
+            print("No low stock")
+        else:
+            for item in low_stock:
+                item.display()
+
+    def show_all_products(self):
+        for pro in self.products:
+            pro.display()
+
+inventory = Inventory()
+
+while True:
+    print("\n===== INVENTORY MANAGEMENT =====")
+    print("1. Add Product")
+    print("2. Add Stock")
+    print("3. Sell Product")
+    print("4. Low Stock Report")
+    print("5. Show All Products")
+    print("6. Exit")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+        inventory.add_product()
+
+    elif choice == "2":
+        inventory.add_stock()
+
+    elif choice == "3":
+        inventory.sell_product()
+
+    elif choice == "4":
+        inventory.low_stock_product()
+
+    elif choice == "5":
+        inventory.show_all_products()
+
+    elif choice == "6":
+        inventory.save_data()
+        print("Exiting program...")
+        break
+
+    else:
+        print("Invalid choice!")    
+
