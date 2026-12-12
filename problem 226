@@ -1,0 +1,33 @@
+# Q20. An attendance dataset has the columns Name, Date and Status (P/A). Using groupby, calculate each student's attendance percentage and list the students below #75%. [CO4 · L3]
+
+# code
+
+import pandas as pd
+
+data = {
+    "Name" : ["Aman","Aman","Aman","Aman",
+              "Madhav","Madhav","Madhav","Madhav",
+              "Amit","Amit","Amit","Amit",
+              "Rohit","Rohit","Rohit","Rohit"],
+
+    "Date" : ["1 Jan", "2 Jan", "3 Jan", "4 Jan",
+              "1 Jan", "2 Jan", "3 Jan", "4 Jan",
+              "1 Jan", "2 Jan", "3 Jan", "4 Jan",
+              "1 Jan", "2 Jan", "3 Jan", "4 Jan"],
+
+    "Status": ["P", "P", "A", "P",
+               "P", "A", "A", "P",
+               "P", "P", "P", "A",
+               "P", "P", "P", "A"]
+}                                         
+
+df = pd.DataFrame(data)
+
+total = df.groupby("Name")["Status"].count()
+present = df[df["Status"] == "P"].groupby("Name")["Status"].count()
+
+percentage = (present/total)*100
+print(percentage)
+
+above_75 = percentage[percentage < 75]
+print(above_75)
