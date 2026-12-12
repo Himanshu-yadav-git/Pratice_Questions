@@ -1,0 +1,39 @@
+# **Q16.** Explain the main data-cleaning steps in Pandas – finding and handling missing values (isnull, dropna, fillna), removing duplicates, fixing data types and # renaming columns – with code for each. [CO4 · L2]
+
+# code 
+
+import pandas as pd
+import numpy as np
+
+data = {
+    "Name" : ["Tashu", "Cheka", "Himanshu", "Cathy"],
+    "Marks" : [90,95,np.nan,np.nan],
+    "course" : [np.nan,"Bcom","Btech","BBA"]
+}
+
+df = pd.DataFrame(data)
+
+a = df.isnull()
+print(a)
+
+b = df.dropna()
+print(b)
+
+c = df.fillna(0)
+print(c)
+
+data1 = {
+    "Name" : ["Tashu", "Cheka", "Tashu"],
+    "Marks" : [90,95,90],
+    "course" : ["Bcom","Btech","Bcom"]
+}
+
+df1 = pd.DataFrame(data1)
+a = df1.drop_duplicates()
+print(a)
+
+df["Marks"] = df["Marks"].astype(float)
+print(df.dtypes)
+
+df = df.rename(columns={"Marks" : "Score"})
+print(df)
