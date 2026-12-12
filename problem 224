@@ -1,0 +1,16 @@
+# Q17. Write Matplotlib code to plot monthly sales from January to June as a line chart with markers, a title, axis labels and a grid, and save the chart as a PNG #file. [CO4 · L3]
+
+# code 
+
+import matplotlib.pyplot as plt
+
+sales_month = ["Jan", "feb", "MAR", "APR", "May", "JUN"]
+sales = [15000,18000,13000,12500,20000,18500]
+
+plt.plot(sales_month,sales)
+plt.title("Sales Data")
+plt.xlabel("Months")
+plt.ylabel("Sales")
+plt.grid(True)
+plt.savefig("Sales_data.png")
+plt.show()
