@@ -1,0 +1,24 @@
+# Q14. Explain indexing and slicing of a 2-D NumPy array with examples: selecting an element, a row, a column, a sub-matrix, and all elements greater than 50. [CO4 · # L2]
+
+# code 
+
+import numpy as np 
+
+arr = np.array([[1,2,3],
+                [4,5,6],
+                [7,8,9],])
+
+a = arr[1,2]
+print(a,"\n")
+
+b = arr[1]
+print(b,"\n")
+
+c = arr[:,1]
+print(c,"\n")
+
+d = arr[0:2,0:2]
+print(d,"\n")
+
+e = arr[arr>5]
+print(e)
