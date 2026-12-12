@@ -1,0 +1,22 @@
+# Q15. Create a DataFrame of 6 employees with columns Name, Dept and Salary. Write code to (i) show employees with salary above 40,000, (ii) sort by salary in #descending order, and (iii) find the average salary in each department. [CO4 · L3]
+
+# code 
+
+import pandas as pd 
+
+data = {
+    "Name" : ["Raman","Rohit", "Ravi", "Lukas","Ronak", "Lalit"],
+    "Dept": ["IT", "HR", "IT", "Sales", "HR", "Sales"],
+    "Salary": [45000, 35000, 55000, 40000, 50000, 30000]
+}
+
+df = pd.DataFrame(data)
+a = df[df["Salary"] > 40000]
+print(a)
+
+
+b = df.sort_values("Salary",  ascending= False)
+print(b)
+
+c = df.groupby("Dept")["Salary"].mean()
+print(c)
