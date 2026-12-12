@@ -1,0 +1,19 @@
+# Q18. Using Seaborn, draw a histogram and a box plot of student marks. Explain what each chart shows about the distribution and about outliers. [CO4 · L3]
+
+# code 
+
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+marks = [45, 50, 55, 60, 65, 70, 72, 75, 80, 85, 90, 95, 100]
+
+sns.histplot(marks,bins = 5)
+plt.title("HISTOGRAM STUDENT MARKS")
+plt.xlabel("Marks")
+plt.ylabel("Freq")
+plt.show()
+
+sns.boxplot(x = marks)
+plt.title("Marks Of Student With BoxPlot")
+plt.xlabel("Marks")
+plt.show()
