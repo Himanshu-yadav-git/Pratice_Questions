@@ -1,0 +1,61 @@
+# Q23. Survey analysis: a survey file contains Age, Gender, Rating (1–5) and Recommend (Yes/No), with some missing values. Write a program to handle the missing #values, count responses, find the average rating by gender, draw a pie chart of Recommend and a bar chart of the rating distribution, and write a short summary of #the findings. [CO4 · L4]
+
+# code 
+
+
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+# 1. Load CSV file
+df = pd.read_csv("survey.csv")
+
+# 2. Handle missing values
+df["Age"] = df["Age"].fillna(df["Age"].mean())
+df["Gender"] = df["Gender"].fillna(df["Gender"].mode()[0])
+df["Rating"] = df["Rating"].fillna(df["Rating"].mean())
+df["Recommend"] = df["Recommend"].fillna(df["Recommend"].mode()[0])
+
+# 3. Count responses
+gender_count = df["Gender"].value_counts()
+recommend_count = df["Recommend"].value_counts()
+
+print("Gender Count:")
+print(gender_count)
+
+print("\nRecommend Count:")
+print(recommend_count)
+
+# 4. Average rating by gender
+average_rating_by_gender = df.groupby("Gender")["Rating"].mean()
+
+print("\nAverage Rating by Gender:")
+print(average_rating_by_gender)
+
+# 5. Rating distribution
+rating_count = df["Rating"].value_counts().sort_index()
+
+print("\nRating Distribution:")
+print(rating_count)
+
+# 6. Pie Chart - Recommend
+plt.pie(recommend_count.values,
+        labels=recommend_count.index,
+        autopct="%1.1f%%")
+
+plt.title("Recommendation Distribution")
+plt.show()
+
+# 7. Bar Chart - Rating Distribution
+plt.bar(rating_count.index, rating_count.values)
+
+plt.title("Rating Distribution")
+plt.xlabel("Rating")
+plt.ylabel("Number of Responses")
+plt.show()
+
+# 8. Summary
+print("\nSURVEY SUMMARY:")
+print("1. Gender count shows the number of male and female respondents.")
+print("2. Average rating by gender shows satisfaction levels.")
+print("3. Recommendation count shows how many people recommend the product.")
