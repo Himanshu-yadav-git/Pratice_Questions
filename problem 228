@@ -1,0 +1,80 @@
+# Q22. Student performance analysis: a DataFrame holds the marks of 30 students in 4 subjects. Compute each student's total, percentage and grade (using apply()), #subject-wise mean, maximum and minimum, and the top 5 students. Plot a histogram of percentages and a bar chart of subject averages, and comment on the results.[CO4 # · L4]
+
+# code 
+
+import pandas as pd 
+import numpy as np 
+import matplotlib.pyplot as plt
+
+
+data = {
+    "Name": ["Aman", "Rahul", "Rohit", "Karan", "Priya",
+             "Neha", "Anjali", "Vikas", "Sumit", "Riya",
+             "Arjun", "Sneha", "Varun", "Pooja", "Mohit",
+             "Kavya", "Raj", "Simran", "Dev", "Nisha",
+             "Aakash", "Ishita", "Manish", "Tanya", "Yash",
+             "Meera", "Harsh", "Diya", "Ravi", "Sakshi"],
+
+    "Python": [85, 90, 78, 65, 95, 88, 76, 80, 72, 91,
+               84, 69, 75, 89, 82, 93, 67, 86, 79, 94,
+               73, 87, 81, 96, 70, 83, 92, 77, 68, 90],
+
+    "Java": [80, 85, 75, 60, 92, 86, 78, 82, 70, 88,
+             81, 65, 73, 90, 79, 95, 68, 84, 76, 91,
+             74, 89, 83, 97, 71, 85, 90, 78, 66, 92],
+
+    "Maths": [90, 88, 82, 70, 96, 84, 80, 85, 75, 93,
+              87, 68, 78, 91, 84, 94, 72, 89, 81, 95,
+              76, 86, 85, 98, 73, 88, 93, 79, 69, 91],
+
+    "Statistics": [85, 92, 80, 65, 94, 89, 77, 83, 74, 90,
+                   86, 67, 76, 88, 81, 96, 69, 87, 78, 93,
+                   75, 90, 82, 95, 72, 86, 91, 80, 70, 89]
+}
+
+df = pd.DataFrame(data)
+
+subjects = ["Python", "Java", "Maths", "Statistics"]
+df["Total"] = df[subjects].sum(axis=1)
+
+df["Percentage"] = df["Total"] / 4
+
+def grade(per):
+    if per >= 90:
+        return "A"
+    if  80 <= per > 90:
+        return "B"
+    if 70 <= per > 80:
+        return "C"
+    if 60 <= per > 70:
+        return "D"
+    if 50 <= per > 60:
+        return "E"
+    else:
+        return "F"
+
+df["Grade"] = df["Percentage"].apply(grade)
+
+mean = df[subjects].mean(axis=0)
+
+Max = df[subjects].max()
+Min = df[subjects].min()
+
+top_student = df.sort_values(by= "Total", ascending=False).head(5)
+print(top_student)
+
+plt.hist(df["Percentage"], bins=5, edgecolor="black")
+
+plt.title("Distribution of Student Percentages")
+plt.xlabel("Percentage")
+plt.ylabel("Number of Students")
+plt.show()
+
+subject_avg = df[subjects].mean()
+
+plt.bar(subject_avg.index, subject_avg.values)
+
+plt.title("Subject-wise Average Marks")
+plt.xlabel("Subjects")
+plt.ylabel("Average Marks")
+plt.show()
