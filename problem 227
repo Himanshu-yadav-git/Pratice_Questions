@@ -1,0 +1,73 @@
+# Q21. Sales case study: sales.csv has the columns Date, Product, Category, Region, Quantity, Price and Total. Write a program to load and clean the data, convert Date to datetime, find monthly total sales, the top 3 products and region-wise sales, draw a line chart, a bar chart and a pie chart, and write three insights from the analysis. [CO4 · L4]
+
+# code 
+
+
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+# 1. Load CSV file
+df = pd.read_csv("sales.csv")
+
+print("Original Data:")
+print(df)
+
+# 2. Clean the data
+df = df.drop_duplicates()
+df = df.dropna()
+
+# Convert Date into datetime format
+df["Date"] = pd.to_datetime(df["Date"])
+
+# 3. Monthly Total Sales
+df["Month"] = df["Date"].dt.to_period("M")
+
+monthly_sales = df.groupby("Month")["Total"].sum()
+
+print("\nMonthly Total Sales:")
+print(monthly_sales)
+
+# 4. Top 3 Products
+top_products = df.groupby("Product")["Total"].sum().sort_values(ascending=False).head(3)
+
+print("\nTop 3 Products:")
+print(top_products)
+
+# 5. Region-wise Sales
+region_sales = df.groupby("Region")["Total"].sum()
+
+print("\nRegion-wise Sales:")
+print(region_sales)
+
+# 6. Line Chart - Monthly Sales
+plt.plot(monthly_sales.index, monthly_sales.values, marker="o")
+
+plt.title("Monthly Total Sales")
+plt.xlabel("Month")
+plt.ylabel("Total Sales")
+plt.grid()
+plt.show()
+
+# 7. Bar Chart - Top 3 Products
+plt.bar(top_products.index, top_products.values)
+
+plt.title("Top 3 Products by Sales")
+plt.xlabel("Product")
+plt.ylabel("Total Sales")
+plt.show()
+
+# 8. Pie Chart - Region-wise Sales
+plt.pie(region_sales.values, labels=region_sales.index, autopct="%1.1f%%")
+
+plt.title("Region-wise Sales Distribution")
+plt.show()
+
+# 9. Three Insights
+print("\nINSIGHTS:")
+
+print("1. Monthly sales show the sales trend over time.")
+
+print("2. Top 3 products generate the highest revenue.")
+
+print("3. Region-wise sales show which region contributes the most revenue.")
