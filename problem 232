@@ -1,0 +1,24 @@
+# Savings tracker
+# (a) A person deposits Rs. 200 every week for eight weeks. Initialise a running balance.
+# (b) Use a loop to print the week number and running balance.
+# (c) Use a while loop to determine how many weekly deposits are needed to reach Rs. 2,000.
+# (d) Display the final results.
+
+# code 
+
+
+let balance = 0
+
+for (let week = 1; week <= 8; week ++){
+    balance += 200
+    console.log(`${week} : ${balance}`)
+}
+
+balance = 0
+let week = 0
+
+while (balance != 2000) {
+    balance += 200
+    week += 1
+    console.log(`${week}: ${balance}`)
+}
