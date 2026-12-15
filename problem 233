@@ -1,0 +1,32 @@
+# 04. Number inspection
+# (a) Create the array [12, 7, 18, 5, 21, 10].
+# (b) Use a loop to count even numbers and find the largest number.
+# (c) Print values divisible by 3.
+
+# code 
+
+let arr = [12,7,18,5,21,10]
+let count = 0
+
+for (let el of arr){
+    if (el % 2 === 0){
+        count += 1
+    }
+}
+console.log(count)
+
+largest = arr[0]
+
+for (let el of arr){
+    if (el > largest) {
+        largest = el
+    }
+}
+console.log(largest)
+
+
+let rs = arr.filter((n) => {
+    return n % 3 === 0
+})
+
+console.log(rs)
