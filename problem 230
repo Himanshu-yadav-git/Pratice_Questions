@@ -1,0 +1,28 @@
+# 01. Electricity consumption
+# (a) Write a function that receives units consumed and calculates the total charge.
+# (b) Charge Rs. 3 per unit for the first 100 units and Rs. 5 for each additional unit.
+# (c) Test the function with 75, 100 and 150 units.
+# (d) Print the charges using template literals.
+
+# code 
+
+function calculateBill(units) {
+    let charge;
+
+    if (units <= 100) {
+        charge = units * 3;
+    } 
+    else {
+        charge = (100 * 3) + ((units - 100) * 5);
+    }
+
+    return charge;
+}
+
+let bill1 = calculateBill(75);
+let bill2 = calculateBill(100);
+let bill3 = calculateBill(150);
+
+console.log(`Charge for 75 units: Rs. ${bill1}`);
+console.log(`Charge for 100 units: Rs. ${bill2}`);
+console.log(`Charge for 150 units: Rs. ${bill3}`);
