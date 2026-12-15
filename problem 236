@@ -1,0 +1,25 @@
+# 07. Message processing with callbacks
+# (a) Create a higher-order function that accepts a message and a formatting function, then prints
+# the formatted message.
+# (b) Pass a named function that converts text to uppercase.
+# (c) Pass an anonymous function that trims whitespace.
+
+# code 
+
+function fxn(message,callback){
+    return console.log(callback(message))
+}
+
+function upperCase(text){
+    return text.toUpperCase()
+}
+
+fxn("Hello world", upperCase)
+
+
+function tr(text){
+    return text.trim()
+}
+
+let r = tr("         hello world      ")
+console.log(r)
