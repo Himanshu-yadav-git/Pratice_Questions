@@ -1,0 +1,20 @@
+#  String formatting utility
+# (a) Create a function that receives a customer name.
+# (b) Remove extra spaces, convert it to uppercase and return the formatted string.
+# (c) Write an arrow function to check whether the cleaned name contains at least three
+# characters.
+
+# code 
+
+function customer(name){
+    name = name.trim()
+    return name.toUpperCase()
+}
+
+let r = customer("   Himanshu   ")
+console.log(r)
+
+let rs = () => {
+    return r.length >= 3
+}
+console.log(rs())
