@@ -1,0 +1,20 @@
+#  Temperature converter
+# (a) Create a named function to convert Celsius to Fahrenheit using F = C * 9 / 5 + 32.
+# (b) Create an anonymous function expression for the reverse conversion.
+# (c) Write an arrow function to convert Celsius to Kelvin using K = C + 273.15.
+
+function c_to_f(celsius) {
+    return (celsius * 9 / 5) + 32;
+}
+
+let f_to_c = function(f) {
+    return (f - 32) * 5 / 9;
+};
+
+let kev = (c) => {
+    return c + 273.15;
+};
+
+console.log(c_to_f(25));
+console.log(f_to_c(77));
+console.log(kev(25));
