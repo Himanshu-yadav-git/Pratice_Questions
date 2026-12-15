@@ -1,0 +1,32 @@
+# 02. Ticket booking
+# (a) Write a JavaScript function that accepts a ticket category and quantity.
+# (b) Use switch to determine the unit price: standard Rs. 150, premium Rs. 300 and balcony Rs.
+# 250.
+# (c) Return the total cost for a valid category and a suitable message otherwise.
+# (d) Test three categories.
+
+# code 
+
+    function ticket(category, quantity) {
+        let price;
+        switch (category) {
+            case "standard" :
+                price = 150;
+                break
+            
+            case "premium" :
+                price = 300;
+                break
+
+            case "balcony" :
+                price = 250;
+                break
+
+            default :
+            return "Invalid category "
+        }
+        return price * quantity
+    }
+
+    let t1 = ticket("balcony", 2)
+    console.log(`The your total price is ${t1}`)
