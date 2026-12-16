@@ -1,0 +1,31 @@
+# Parcel weight analysis
+# (a) Create an array of five parcel weights in kilograms, including values below and above 5. Print
+# its length.
+# (b) Use filter() to select parcels weighing more than 5 kg.
+# (c) Use map() to convert the original weights into grams.
+# (d) Use reduce() with an initial value of 0 to calculate the sum of original weights; calculate their
+# average.
+
+# code 
+
+let arr = [2,3,4,5,6]
+console.log(arr.length)
+
+let rs = arr.filter((n) => {
+    return n > 5
+})
+
+console.log(rs)
+
+let gram = arr.map((n) => {
+    return n*1000
+})
+
+console.log(gram)
+
+let total = arr.reduce((sum,curr) => {
+    return sum+curr
+},0)
+
+let avg = total/5
+console.log(avg)
