@@ -1,0 +1,32 @@
+# 11. Bank account object
+# (a) Create an account object containing an account holder and balance.
+# (b) Add a method that deposits a supplied amount.
+# (c) Add a method that withdraws an amount only if sufficient funds exist.
+# (d) Perform a deposit and withdrawal, then display the final balance.
+
+# code 
+
+let account = {
+    name : "Tashu",
+    balance : 50000,
+
+    depost : function(amount){
+        this.balance = this.balance + amount
+        return this.balance
+    },
+
+    withdraw : function(amount){
+        if (this.balance > amount){
+            this.balance = this.balance - amount
+            return this.balance
+        }
+        else{
+            return ("Insufficent amount")
+        }
+    }
+}
+
+let a = account.depost(5000)
+let b = account.withdraw(2000)
+
+console.log(`${a} ${b}`)
