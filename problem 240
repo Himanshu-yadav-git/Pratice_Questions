@@ -1,0 +1,26 @@
+# Shipping charge operations
+# (a) Write a named function that accepts weight and rate and returns their product.
+# (b) Create a higher-order function that accepts weight, rate and an operation callback and
+# returns the callback result.
+# (c) Use the named function as one callback and an anonymous or arrow function as another
+# callback to calculate the charge with a fixed additional fee.
+# (d) Test both calls and identify the higher-order function and callbacks
+
+# code 
+
+function calculateCharge(weight, rate) {
+    return weight * rate;
+}
+
+function calculateTotal(weight, rate, operation) {
+    return operation(weight, rate);
+}
+
+let charge1 = calculateTotal(5, 20, calculateCharge);
+
+let charge2 = calculateTotal(5, 20, (weight, rate) => {
+    return (weight * rate) + 50;
+});
+
+console.log("Normal Charge:", charge1);
+console.log("Charge with Additional Fee:", charge2);
