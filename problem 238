@@ -1,0 +1,33 @@
+# Shopping cart totals
+# (a) Create an array of four product objects, each with a name, price and quantity.
+# (b) Use map() to calculate each product subtotal.
+# (c) Use reduce() to calculate the total bill.
+# (d) Display the names of products with quantity greater than one
+
+# code 
+
+let cart = [
+    { name: "Laptop", price: 50000, quantity: 1 },
+    { name: "Mouse", price: 500, quantity: 2 },
+    { name: "Keyboard", price: 1000, quantity: 3 },
+    { name: "Headphones", price: 2000, quantity: 1 }
+];  
+
+
+let subtotal = cart.map((item) => {
+    return item.price * item.quantity
+})
+
+console.log(subtotal)
+
+let bill = cart.reduce((total,curr) => {
+    return total + curr.price*curr.quantity
+},0)
+
+console.log(bill)
+
+let display = cart.filter((item) => {
+    return item.quantity > 1
+})
+
+console.log(display)
