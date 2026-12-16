@@ -1,0 +1,29 @@
+# Library equipment record
+# (a) Create an equipment object containing item, quantity and location. Access two properties
+# using dot and bracket notation.
+# (b) Update the quantity and add a condition property.
+# (c) Delete the location property and display the remaining property names using Object.keys().
+# (d) Display the remaining property values using Object.values() and print the final object.
+
+# code 
+
+let equipment = {
+    item: "laptop",
+    quantity: 2,
+    location: "Delhi"
+};
+console.log(equipment.item);
+console.log(equipment.quantity);
+
+equipment.quantity = 3;
+
+if (equipment.quantity > 2) {
+    console.log(equipment.quantity);
+}
+delete equipment.location;
+
+console.log(Object.keys(equipment));
+
+console.log(Object.values(equipment));
+
+console.log(equipment);
