@@ -1,0 +1,32 @@
+# (a) Create an array of delivery distances in kilometres: [2, 8, 4, 10, 6].
+# (b) Use map() to convert each distance to metres.
+# (c) Use filter() to select distances strictly less than 7 km.
+# (d) Use reduce() with an initial value of 0 to calculate the greatest original distance. Print the
+# results.
+
+# code 
+
+let arr = [2,8,4,10,6]
+
+let meter = arr.map((n) => {
+    return n*1000
+})
+
+console.log(meter)
+
+let dis = arr.filter((n) => {
+    return n < 7
+})
+
+console.log(dis)
+
+let longest = arr.reduce((max,cur) => {
+    if (max > cur){
+        return max
+    }
+    else{
+        return cur
+    }
+},0)
+
+console.log(longest)
